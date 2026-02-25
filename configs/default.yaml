@@ -1,0 +1,52 @@
+reference_frames: 50
+
+runtime:
+  max_frames: -1
+
+registration:
+  upsample_factor: 10
+  max_shift_px: 20
+
+red_preprocess:
+  gaussian_sigma: 1.0
+  tophat_radius: 5
+
+green_preprocess:
+  gaussian_sigma: 1.2
+  tophat_radius: 0
+
+vessel_seg:
+  blur_sigma: 1.2
+  threshold_scale: 1.0
+  min_area_px: 30
+  threshold_method: otsu
+  threshold_offset: 0.0
+  use_frangi: false
+  frangi_scale_range: [1, 6]
+  frangi_scale_step: 1
+  close_radius: 1
+  remove_small_holes: 0
+  remove_small_objects: 0
+
+roi_adaptive:
+  r_min: 2
+  r_max: 12
+  safety_factor: 1.2
+
+background:
+  ring_r1: 4
+  ring_r2: 9
+
+qc:
+  edge_id_label: true
+  overlay_sample_every_k: 10
+  min_edge_length_px: 5
+  min_roi_area_px: 20
+  near_zero_flux_threshold: 1e-3
+
+tune:
+  stage1_budget: 60
+  stage2_topk: 5
+  bbox_margin: 20
+  seed: 0
+  tune_downsample: 4

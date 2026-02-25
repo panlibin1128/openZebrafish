@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluo-flux"
+version = "0.1.0"
+description = "Reproducible CPU pipeline for edge-level vascular flux proxy from dual-channel AVI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "fluo_flux" }]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "scikit-image>=0.22",
+  "opencv-python>=4.8",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+  "networkx>=3.0"
+]
+
+[project.optional-dependencies]
+napari = [
+  "napari>=0.4.19",
+  "PyQt5>=5.15"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fluo_flux*"]
