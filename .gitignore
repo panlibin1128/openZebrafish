@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# local media inputs
+*.avi
+*.tif
+
+# build metadata
+*.egg-info/
+
+# generated outputs
+outputs/
+smoke_outputs/
+outputs_*/
+smoke_*/
+synced_frames_10/
+
+# sample artifacts generated during local smoke tests
+*_tumor_mask.png
+*_heart_mask.png
+*_roi.json
